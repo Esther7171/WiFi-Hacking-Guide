@@ -4,27 +4,27 @@ A **hands-on WiFi hacking and penetration testing guide**, written from my own l
 
 It shows how a ***real attacker actually attacks***, then replicates those same attacks in a <mark>lab you control</mark>, so you understand each one **hands-on** and *not just in theory*.
 
-## How a hacker cracks a WiFi password
+## How a Hacker cracks a WiFi password
 <a id="overview"></a>
 
-The handshake capture is the first and most widely used attack on a WPA/WPA2 network. Five steps:
+This is the most common attack on a home WiFi. It happens in five simple steps:
 
 ```mermaid
 flowchart LR
-    A[Scan the air<br/>find the target AP] --> B[Monitor that AP<br/>on its channel]
-    B --> C[Deauth a connected client<br/>so it reconnects]
-    C --> D[Grab the EAPOL<br/>4-way handshake]
-    D --> E[Crack the hash offline<br/>with a wordlist]
-    E --> F[WiFi password<br/>recovered]
+    A[Scan the available<br/>WiFi networks] --> B[Pick one and<br/>listen to it]
+    B --> C[Kick a connected<br/>device off for a second]
+    C --> D[Capture the login<br/>as it reconnects]
+    D --> E[Guess the password<br/>offline with a wordlist]
+    E --> F[WiFi password<br/>cracked]
 ```
 
-1. **Scan and find the AP.** Put the adapter in monitor mode and list every nearby network and its clients (`airodump-ng`). Pick the in-scope target and note its BSSID and channel.
-2. **Monitor that AP.** Lock onto the one AP on its channel and write to disk, so anything interesting is captured.
-3. **Deauth a client.** Send a short, forged deauthentication so one connected device drops and reconnects. That reconnect is when the handshake happens.
-4. **Grab the handshake.** As the client rejoins, `airodump-ng` captures the EAPOL 4-way handshake: the hash of the password, not the password itself.
-5. **Crack it offline.** Take the capture away from the network and guess the passphrase against the hash with a wordlist (`hashcat`). Weak or common passwords fall; long random ones do not.
+1. **Scan the networks.** The hacker scans all the available WiFi networks around them and picks the one they are allowed to test. They note its name and the channel it runs on.
+2. **Listen to it.** They tune their adapter to that one network and start recording, waiting for a device to join.
+3. **Kick a device off.** They send a small fake "disconnect" signal to a phone or laptop that is already connected. It drops for a second, then reconnects on its own.
+4. **Capture the login.** That reconnect is the key moment. The device and the router swap a scrambled version of the password (called a "handshake"), and the hacker records it. This is not the password itself, just a locked version of it.
+5. **Guess it offline.** Now away from the network, they run through a huge list of common passwords (`hashcat`) until one unlocks that handshake. Weak or common passwords fall fast. Long random ones usually survive.
 
-The password never travels over the air. You only ever capture the material to guess it later, away from the target. Corporate WPA2-Enterprise has no shared password, so it uses a different method (covered later in the guide).
+The real password never travels through the air. The hacker only grabs the locked version and tries to crack it later, somewhere else. Company networks (WPA2-Enterprise) have no single shared password, so they need a different attack, covered later in this guide.
 
 ## Set up the lab: Linux and a packet-injection adapter
 <a id="setup"></a>
