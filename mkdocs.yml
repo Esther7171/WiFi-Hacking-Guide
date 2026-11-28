@@ -1,9 +1,9 @@
 site_name: WiFi Penetration Testing Guide
 site_description: Hands-on, authorised wireless penetration testing and defence reference.
-site_url: https://deathesther.gitlab.io/wifi-hacking-guide/
+site_url: https://esther7171.github.io/WiFi-Hacking-Guide/
 
 # The page content is built from README.md at CI time (copied to docs/index.md),
-# so the README stays the single source of truth. See .gitlab-ci.yml.
+# so the README stays the single source of truth. See .github/workflows/pages.yml.
 docs_dir: docs
 
 theme:
