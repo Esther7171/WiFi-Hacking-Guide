@@ -10,21 +10,23 @@ It shows how a ***real attacker actually attacks***, then replicates those same 
 This is the most common attack on a home WiFi. It happens in five simple steps:
 
 ```mermaid
-flowchart LR
-    A[Scan the available<br/>WiFi networks] --> B[Pick one and<br/>listen to it]
-    B --> C[Kick a connected<br/>device off for a second]
-    C --> D[Capture the login<br/>as it reconnects]
-    D --> E[Guess the password<br/>offline with a wordlist]
-    E --> F[WiFi password<br/>cracked]
+flowchart TD
+    A["1. Scan the air<br/>see the WiFi networks nearby and pick the target"]
+    B["2. Listen in<br/>tune to that one network and start recording"]
+    C["3. Knock a device off<br/>a fake disconnect makes a phone reconnect by itself"]
+    D["4. Catch the handshake<br/>record the scrambled password as the device reconnects"]
+    E["5. Crack it offline<br/>guess against the handshake later, away from the network"]
+    F["Done: password recovered<br/>but only if it was weak or common"]
+    A --> B --> C --> D --> E --> F
 ```
 
-1. **Scan the networks.** The hacker scans all the available WiFi networks around them and picks the one they are allowed to test. They note its name and the channel it runs on.
-2. **Listen to it.** They tune their adapter to that one network and start recording, waiting for a device to join.
-3. **Kick a device off.** They send a small fake "disconnect" signal to a phone or laptop that is already connected. It drops for a second, then reconnects on its own.
-4. **Capture the login.** That reconnect is the key moment. The device and the router swap a scrambled version of the password (called a "handshake"), and the hacker records it. This is not the password itself, just a locked version of it.
-5. **Guess it offline.** Now away from the network, they run through a huge list of common passwords (`hashcat`) until one unlocks that handshake. Weak or common passwords fall fast. Long random ones usually survive.
+1. **Scan.** List the WiFi networks nearby, pick your target, note its name and channel.
+2. **Listen.** Tune to that one network and start recording.
+3. **Kick a device off.** A fake "disconnect" drops a connected phone; it reconnects on its own.
+4. **Catch the handshake.** On reconnect, the device and router swap a scrambled form of the password. You record that, not the password itself.
+5. **Crack it offline.** Run a wordlist (`hashcat`) against the handshake, later, anywhere. Weak passwords fall fast; long random ones survive.
 
-The real password never travels through the air. The hacker only grabs the locked version and tries to crack it later, somewhere else. Company networks (WPA2-Enterprise) have no single shared password, so they need a different attack, covered later in this guide.
+The real password never travels the air, only the locked version does. Corporate WiFi (WPA2-Enterprise) has no shared password and needs a different attack, covered later.
 
 ## Set up the lab: Linux and a packet-injection adapter
 <a id="setup"></a>
@@ -51,15 +53,108 @@ The chipset is everything. These have solid monitor mode and injection on Linux.
 - **TP-Link** is a cheaper way to learn on, but monitor mode is less reliable. For the **TL-WN722N get v1 only**: v2 and v3 use a Realtek chip that needs patched drivers.
 - Avoid the TP-Link Archer T3U Plus (RTL8812BU): it needs an out-of-tree driver and injection is unreliable.
 
-### Install the toolkit
+### Get the tools
 
-Everything below uses the aircrack-ng suite and a few helpers. Install them, and optionally build the out-of-tree driver for your adapter, with the script in this repo:
+**1. Clone this repo and move into it:**
+
+```bash
+git clone https://github.com/Esther7171/WiFi-Hacking-Guide.git
+cd WiFi-Hacking-Guide
+```
+
+**2. Install everything.** The easy way is the script, which installs the toolkit, the build dependencies, and offers to build your adapter's driver:
 
 ```bash
 sudo ./Documents/install.sh
 ```
 
-That pulls `aircrack-ng`, `hashcat`, `hcxdumptool`, `hcxtools`, `wifite`, `reaver`, `bully`, `hostapd`, `dnsmasq`, `mdk4` and `macchanger`. Re-runnable and safe.
+It is re-runnable and safe. Prefer to do it by hand? The next steps are exactly what it runs.
+
+**3. Install the toolkit by hand (if you skipped the script):**
+
+```bash
+sudo apt update
+sudo apt install -y aircrack-ng hashcat hcxdumptool hcxtools wifite \
+  reaver bully hostapd dnsmasq mdk4 macchanger
+```
+
+What each one is for:
+
+| Tool | Used for |
+| --- | --- |
+| **aircrack-ng** suite (airodump-ng, aireplay-ng, aircrack-ng) | scan, deauth, capture, crack |
+| **hashcat** | fast GPU cracking (mode 22000) |
+| **hcxdumptool**, **hcxtools** | PMKID capture, and converting captures for hashcat |
+| **wifite** | all-in-one automation |
+| **reaver**, **bully** | WPS PIN attacks |
+| **hostapd**, **dnsmasq** | stand up the Evil Twin AP |
+| **mdk4** | deauth / beacon / disruption testing |
+| **macchanger** | change your adapter's MAC |
+
+### Install your adapter's driver
+
+<p>
+  <img alt="Parrot OS" src="https://img.shields.io/badge/Parrot_OS-drivers_preinstalled-15B7B9?style=for-the-badge&logo=parrotsecurity&logoColor=white">
+  <img alt="Kali Linux" src="https://img.shields.io/badge/Kali_Linux-build_them_yourself-557C94?style=for-the-badge&logo=kalilinux&logoColor=white">
+</p>
+
+Whether you need this step depends on both your **chipset** and your **distro**:
+
+| Chipset | Driver | What to do |
+| --- | --- | --- |
+| Atheros **AR9271**, MediaTek **MT7612U** | In-kernel | Nothing. Works out of the box on any modern Linux. |
+| Realtek **RTL8812AU / 8821AU** (Alfa ACH, Archer T2U Plus) | Out-of-tree | Build it, unless already present. |
+| Realtek **RTL8814AU** | Out-of-tree | Build it. |
+| Realtek **RTL8188EUS / 8188EU / 8188FU** | Out-of-tree | Build it. |
+
+> [!NOTE]
+> On **<img alt="Parrot" src="https://img.shields.io/badge/-Parrot_OS-15BF13?logo=parrotsecurity&logoColor=white" valign="middle">** the common Realtek drivers ship **preinstalled**, so most adapters work the moment you plug them in. On **<img alt="Kali" src="https://img.shields.io/badge/-Kali_Linux-557C94?logo=kalilinux&logoColor=white" valign="middle">**, on a plain Debian/Ubuntu install, and on most other distros, the out-of-tree Realtek drivers are **not** included, so if your adapter does not show up you build and install them manually below.
+
+**1. Check whether you even need to.** Plug the adapter in and look for a wireless interface:
+
+```bash
+lsusb                      # is the adapter listed? note the chipset
+iw dev                     # does a wlanX interface appear?
+```
+
+If `iw dev` shows your adapter, the driver is already loaded, skip the rest. If not, build it.
+
+**2. Install the build dependencies.** A driver is compiled against your running kernel, so you need the headers and toolchain:
+
+```bash
+sudo apt update
+sudo apt install -y git dkms build-essential libelf-dev linux-headers-$(uname -r)
+```
+
+> If `linux-headers-$(uname -r)` is not found, run `sudo apt install -y linux-headers-generic`, then **reboot** so the running kernel matches the installed headers before you build.
+
+**3. Build and install the driver for your chipset.** These are the aircrack-ng forks (best monitor-mode and injection support). DKMS registers the driver so it survives kernel updates:
+
+```bash
+# Realtek 8812au / 8821au  (Alfa AWUS036ACH, Archer T2U Plus, many dual-band cards)
+git clone https://github.com/aircrack-ng/rtl8812au.git
+cd rtl8812au && sudo make dkms_install && cd ..
+
+# Realtek 8814au  (high-power dual-band)
+git clone https://github.com/aircrack-ng/rtl8814au.git
+cd rtl8814au && sudo make dkms_install && cd ..
+
+# Realtek 8188eus / 8188eu
+git clone https://github.com/aircrack-ng/rtl8188eus.git
+cd rtl8188eus && sudo make dkms_install && cd ..
+```
+
+Prefer a guided menu that identifies your adapter first? Run the helper:
+
+```bash
+sudo ./Documents/driver-setup.sh
+```
+
+**4. Reload and confirm.** Unplug and replug the adapter (or reboot) so the fresh driver loads, then check again:
+
+```bash
+iw dev                     # the wlanX interface should now be listed
+```
 
 > From here on, every command runs against <mark>a router you own</mark> in your own lab. These are the exact steps a real attacker uses, which is why the only place you ever run them is on your own gear or an engagement you have in writing.
 
@@ -152,12 +247,12 @@ The bottom half lists **STATIONS**, the clients currently connected. You want an
 The classic attack, and the one in the overview at the top. You never break the encryption over the air; you record the handshake and guess the passphrase offline.
 
 ```mermaid
-flowchart LR
-    A[Lock onto the AP<br/>+ its channel] --> B[Record with airodump]
-    B --> C[Deauth a client]
-    C --> D[Client reconnects<br/>4-way handshake]
-    D --> E[Handshake captured]
-    E --> F[Crack offline<br/>hashcat / aircrack-ng]
+flowchart TD
+    A["1. Lock onto the AP<br/>fix airodump to its channel and start recording"]
+    B["2. Deauth a client<br/>knock a device off so it reconnects"]
+    C["3. Handshake captured<br/>the 4-way handshake is logged on reconnect"]
+    D["4. Crack it offline<br/>hashcat or aircrack-ng against a wordlist"]
+    A --> B --> C --> D
 ```
 
 ### 1. Lock onto the target and record
@@ -226,11 +321,13 @@ Modern routers lock WPS after a few bad PINs, so this is slow or dead on current
 Method 1 fails against a strong passphrase. The Evil Twin skips the crypto and targets the person instead.
 
 ```mermaid
-flowchart LR
-    A[Clone the AP<br/>same SSID] --> B[Deauth victims<br/>off the real AP]
-    B --> C[Victims join<br/>the fake AP]
-    C --> D[Captive portal asks<br/>for the WiFi password]
-    D --> E[Victim types it in]
+flowchart TD
+    A["1. Clone the AP<br/>a fake network with the same name"]
+    B["2. Push victims off<br/>deauth them from the real AP"]
+    C["3. They join the fake one<br/>it looks identical, usually a stronger signal"]
+    D["4. Fake login page<br/>re-enter your WiFi password to continue"]
+    E["5. Victim types it in<br/>captured in plain text, no cracking needed"]
+    A --> B --> C --> D --> E
 ```
 
 1. The attacker stands up a fake AP with the **same name** as the target, usually on a stronger signal.
