@@ -21,28 +21,32 @@
   <!-- scan status -->
   <text x="26" y="92" font-size="13" fill="#8b949e">CH  6 ][ Elapsed: 24 s ][ 2026-11-28 14:57</text>
 
-  <!-- AP table header -->
+  <!-- AP table header (fixed column x positions below keep everything aligned) -->
   <rect x="26" y="104" width="808" height="22" fill="#161b22"/>
-  <text x="34" y="120" font-size="13" fill="#58a6ff">BSSID              PWR  CH  ENC   CIPHER  AUTH  ESSID</text>
+  <g font-size="13" fill="#58a6ff">
+    <text y="120"><tspan x="34">BSSID</tspan><tspan x="184">PWR</tspan><tspan x="232">CH</tspan><tspan x="272">ENC</tspan><tspan x="330">CIPHER</tspan><tspan x="406">AUTH</tspan><tspan x="462">ESSID</tspan></text>
+  </g>
 
   <!-- AP rows -->
   <g font-size="13" fill="#c9d1d9">
-    <text x="34" y="144"><tspan>AA:BB:CC:DD:EE:FF  </tspan><tspan fill="#56d364">-38</tspan><tspan>   6  WPA2  CCMP    PSK   </tspan><tspan fill="#f0f6fc" font-weight="bold">HOME-LAB</tspan><tspan fill="#f85149">  &lt;- target</tspan></text>
-    <text x="34" y="168">11:22:33:44:55:66  -51   1  WPA2  CCMP    PSK   NETGEAR-5G</text>
-    <text x="34" y="192">77:88:99:AA:BB:CC  -67  11  WPA3  CCMP    SAE   Office_Secure</text>
-    <text x="34" y="216">DE:AD:BE:EF:00:11  -72   9  WPA2  CCMP    PSK   JioFiber-2.4</text>
-    <text x="34" y="240" fill="#8b949e">C0:FF:EE:12:34:56  -80   3  OPN   --      --    FreeWiFi_Guest</text>
+    <text y="144"><tspan x="34">AA:BB:CC:DD:EE:FF</tspan><tspan x="184" fill="#56d364">-38</tspan><tspan x="232">6</tspan><tspan x="272">WPA2</tspan><tspan x="330">CCMP</tspan><tspan x="406">PSK</tspan><tspan x="462" fill="#f0f6fc" font-weight="bold">HOME-LAB</tspan><tspan x="560" fill="#f85149">&lt;- target</tspan></text>
+    <text y="168"><tspan x="34">11:22:33:44:55:66</tspan><tspan x="184">-51</tspan><tspan x="232">1</tspan><tspan x="272">WPA2</tspan><tspan x="330">CCMP</tspan><tspan x="406">PSK</tspan><tspan x="462">NETGEAR-5G</tspan></text>
+    <text y="192"><tspan x="34">77:88:99:AA:BB:CC</tspan><tspan x="184">-67</tspan><tspan x="232">11</tspan><tspan x="272">WPA3</tspan><tspan x="330">CCMP</tspan><tspan x="406">SAE</tspan><tspan x="462">Office_Secure</tspan></text>
+    <text y="216"><tspan x="34">DE:AD:BE:EF:00:11</tspan><tspan x="184">-72</tspan><tspan x="232">9</tspan><tspan x="272">WPA2</tspan><tspan x="330">CCMP</tspan><tspan x="406">PSK</tspan><tspan x="462">JioFiber-2.4</tspan></text>
+    <text y="240" fill="#8b949e"><tspan x="34">C0:FF:EE:12:34:56</tspan><tspan x="184">-80</tspan><tspan x="232">3</tspan><tspan x="272">OPN</tspan><tspan x="330">--</tspan><tspan x="406">--</tspan><tspan x="462">FreeWiFi_Guest</tspan></text>
   </g>
 
   <!-- Stations header -->
   <rect x="26" y="262" width="808" height="22" fill="#161b22"/>
-  <text x="34" y="278" font-size="13" fill="#58a6ff">BSSID              STATION            PWR   Frames  Probe</text>
+  <g font-size="13" fill="#58a6ff">
+    <text y="278"><tspan x="34">BSSID</tspan><tspan x="200">STATION</tspan><tspan x="366">PWR</tspan><tspan x="420">Frames</tspan><tspan x="500">Probe</tspan></text>
+  </g>
 
   <!-- Station rows -->
   <g font-size="13" fill="#c9d1d9">
-    <text x="34" y="302"><tspan fill="#56d364">AA:BB:CC:DD:EE:FF</tspan><tspan>  11:22:33:44:55:66  -42   1,204   </tspan><tspan fill="#8b949e">(phone joined target)</tspan></text>
-    <text x="34" y="326">11:22:33:44:55:66  A1:B2:C3:D4:E5:F6  -55     318</text>
-    <text x="34" y="350" fill="#8b949e">(not associated)   9F:8E:7D:6C:5B:4A  -70      44   HOME-LAB, coffee_shop</text>
+    <text y="302"><tspan x="34" fill="#56d364">AA:BB:CC:DD:EE:FF</tspan><tspan x="200">11:22:33:44:55:66</tspan><tspan x="366">-42</tspan><tspan x="420">1,204</tspan><tspan x="500" fill="#8b949e">(phone joined target)</tspan></text>
+    <text y="326"><tspan x="34">11:22:33:44:55:66</tspan><tspan x="200">A1:B2:C3:D4:E5:F6</tspan><tspan x="366">-55</tspan><tspan x="420">318</tspan></text>
+    <text y="350" fill="#8b949e"><tspan x="34">(not associated)</tspan><tspan x="200">9F:8E:7D:6C:5B:4A</tspan><tspan x="366">-70</tspan><tspan x="420">44</tspan><tspan x="500">HOME-LAB, coffee_shop</tspan></text>
   </g>
 
   <!-- legend -->
