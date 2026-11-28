@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 460" font-family="ui-monospace, 'Cascadia Code', 'Courier New', monospace" role="img" aria-label="Mock airodump-ng terminal listing nearby WiFi networks and connected clients">
+  <defs>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3340"/>
+      <stop offset="1" stop-color="#1c232e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- window -->
+  <rect x="8" y="8" width="844" height="444" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="8" y="8" width="844" height="34" rx="12" fill="url(#bar)"/>
+  <rect x="8" y="30" width="844" height="12" fill="#1c232e"/>
+  <circle cx="30" cy="25" r="6" fill="#ff5f56"/>
+  <circle cx="50" cy="25" r="6" fill="#ffbd2e"/>
+  <circle cx="70" cy="25" r="6" fill="#27c93f"/>
+  <text x="430" y="29" text-anchor="middle" fill="#8b949e" font-size="13">root@kali: ~ — airodump-ng wlan0mon</text>
+
+  <!-- command -->
+  <text x="26" y="66" font-size="14"><tspan fill="#56d364">$ </tspan><tspan fill="#c9d1d9">sudo airodump-ng wlan0mon</tspan></text>
+
+  <!-- scan status -->
+  <text x="26" y="92" font-size="13" fill="#8b949e">CH  6 ][ Elapsed: 24 s ][ 2026-11-28 14:57</text>
+
+  <!-- AP table header -->
+  <rect x="26" y="104" width="808" height="22" fill="#161b22"/>
+  <text x="34" y="120" font-size="13" fill="#58a6ff">BSSID              PWR  CH  ENC   CIPHER  AUTH  ESSID</text>
+
+  <!-- AP rows -->
+  <g font-size="13" fill="#c9d1d9">
+    <text x="34" y="144"><tspan>AA:BB:CC:DD:EE:FF  </tspan><tspan fill="#56d364">-38</tspan><tspan>   6  WPA2  CCMP    PSK   </tspan><tspan fill="#f0f6fc" font-weight="bold">HOME-LAB</tspan><tspan fill="#f85149">  &lt;- target</tspan></text>
+    <text x="34" y="168">11:22:33:44:55:66  -51   1  WPA2  CCMP    PSK   NETGEAR-5G</text>
+    <text x="34" y="192">77:88:99:AA:BB:CC  -67  11  WPA3  CCMP    SAE   Office_Secure</text>
+    <text x="34" y="216">DE:AD:BE:EF:00:11  -72   9  WPA2  CCMP    PSK   JioFiber-2.4</text>
+    <text x="34" y="240" fill="#8b949e">C0:FF:EE:12:34:56  -80   3  OPN   --      --    FreeWiFi_Guest</text>
+  </g>
+
+  <!-- Stations header -->
+  <rect x="26" y="262" width="808" height="22" fill="#161b22"/>
+  <text x="34" y="278" font-size="13" fill="#58a6ff">BSSID              STATION            PWR   Frames  Probe</text>
+
+  <!-- Station rows -->
+  <g font-size="13" fill="#c9d1d9">
+    <text x="34" y="302"><tspan fill="#56d364">AA:BB:CC:DD:EE:FF</tspan><tspan>  11:22:33:44:55:66  -42   1,204   </tspan><tspan fill="#8b949e">(phone joined target)</tspan></text>
+    <text x="34" y="326">11:22:33:44:55:66  A1:B2:C3:D4:E5:F6  -55     318</text>
+    <text x="34" y="350" fill="#8b949e">(not associated)   9F:8E:7D:6C:5B:4A  -70      44   HOME-LAB, coffee_shop</text>
+  </g>
+
+  <!-- legend -->
+  <line x1="26" y1="372" x2="834" y2="372" stroke="#21262d"/>
+  <g font-size="12.5" fill="#8b949e">
+    <text x="34" y="394"><tspan fill="#f0f6fc">BSSID</tspan> = router's MAC    <tspan fill="#f0f6fc">PWR</tspan> = signal (closer to 0 is stronger)    <tspan fill="#f0f6fc">CH</tspan> = channel</text>
+    <text x="34" y="414"><tspan fill="#f0f6fc">ENC/AUTH</tspan> = security (WPA2-PSK is crackable, WPA3-SAE resists it)</text>
+    <text x="34" y="434"><tspan fill="#f0f6fc">STATION</tspan> = a device connected to that router — your way to force a handshake</text>
+  </g>
+</svg>

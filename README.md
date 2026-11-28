@@ -9,6 +9,10 @@ It shows how a ***real attacker actually attacks***, then replicates those same 
 
 This is the most common attack on a home WiFi. It happens in five simple steps:
 
+<p align="center">
+  <img src="assets/aircrack-flow.svg" alt="How an aircrack-ng attack works: listen in monitor mode, deauth a client, capture the 4-way handshake, then crack it offline against a wordlist" width="760">
+</p>
+
 ```mermaid
 flowchart TD
     A["1. Scan the air<br/>see the WiFi networks nearby and pick the target"]
@@ -232,6 +236,10 @@ With the card in monitor mode, see what is around and pick your lab AP:
 ```bash
 sudo airodump-ng wlan0mon
 ```
+
+<p align="center">
+  <img src="assets/airodump-scan.svg" alt="Mock airodump-ng output: the top half lists nearby access points with BSSID, power, channel, encryption and name; the bottom half lists the client devices connected to them" width="800">
+</p>
 
 Note three things for your target from the output:
 
