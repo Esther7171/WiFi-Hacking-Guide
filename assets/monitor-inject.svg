@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 392" font-family="ui-monospace, 'Cascadia Code', 'Courier New', monospace" role="img" aria-label="Mock terminal: turning on monitor mode with airmon-ng and then testing packet injection with aireplay-ng">
+  <defs>
+    <linearGradient id="barM" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3340"/>
+      <stop offset="1" stop-color="#1c232e"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="8" y="8" width="844" height="376" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <rect x="8" y="8" width="844" height="34" rx="12" fill="url(#barM)"/>
+  <rect x="8" y="30" width="844" height="12" fill="#1c232e"/>
+  <circle cx="30" cy="25" r="6" fill="#ff5f56"/>
+  <circle cx="50" cy="25" r="6" fill="#ffbd2e"/>
+  <circle cx="70" cy="25" r="6" fill="#27c93f"/>
+  <text x="430" y="29" text-anchor="middle" fill="#8b949e" font-size="13">root@kali: ~ - monitor mode + injection test</text>
+
+  <g font-size="13.5">
+    <!-- check kill -->
+    <text x="26" y="68"><tspan fill="#56d364">$ </tspan><tspan fill="#c9d1d9">sudo airmon-ng check kill</tspan></text>
+    <text x="26" y="90" fill="#8b949e" font-size="12.5">Killing these processes that fight you for the card:</text>
+    <text x="26" y="110" fill="#8b949e" font-size="12.5">  2351 NetworkManager      2402 wpa_supplicant</text>
+
+    <!-- start monitor -->
+    <text x="26" y="140"><tspan fill="#56d364">$ </tspan><tspan fill="#c9d1d9">sudo airmon-ng start wlan0</tspan></text>
+    <text x="26" y="162" fill="#8b949e" font-size="12.5">  (monitor mode enabled, new interface: </text>
+    <text x="356" y="162" fill="#9cd2ff" font-size="12.5">wlan0mon</text>
+    <text x="428" y="162" fill="#8b949e" font-size="12.5">)</text>
+
+    <!-- injection test -->
+    <text x="26" y="192"><tspan fill="#56d364">$ </tspan><tspan fill="#c9d1d9">sudo aireplay-ng --test wlan0mon</tspan></text>
+    <text x="26" y="214" fill="#8b949e" font-size="12.5">19:30:12  Trying broadcast probe requests...</text>
+    <text x="26" y="238" fill="#56d364" font-size="14" font-weight="bold">19:30:12  Injection is working!</text>
+    <text x="26" y="262" fill="#8b949e" font-size="12.5">19:30:13  Found 3 APs that answered</text>
+    <text x="26" y="286" fill="#c9d1d9" font-size="12.5">19:30:13  AA:BB:CC:DD:EE:FF   channel 6   'HOME-LAB'</text>
+    <text x="26" y="308" fill="#8b949e" font-size="12.5">          Ping 1.2ms / 4.8ms / 9.1ms      30/30 packets:  </text>
+    <text x="556" y="308" fill="#56d364" font-size="12.5" font-weight="bold">100%</text>
+  </g>
+
+  <line x1="26" y1="330" x2="834" y2="330" stroke="#21262d"/>
+  <text x="26" y="354" font-size="12.5" fill="#8b949e"><tspan fill="#56d364" font-weight="bold">"Injection is working!"</tspan> = your adapter can send frames. You are ready to attack.</text>
+  <text x="26" y="374" font-size="12.5" fill="#8b949e"><tspan fill="#f85149">0% or silence</tspan> = this adapter cannot inject, you are out of range, or on the wrong channel.</text>
+</svg>

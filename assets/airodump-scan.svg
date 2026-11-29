@@ -13,7 +13,7 @@
   <circle cx="30" cy="25" r="6" fill="#ff5f56"/>
   <circle cx="50" cy="25" r="6" fill="#ffbd2e"/>
   <circle cx="70" cy="25" r="6" fill="#27c93f"/>
-  <text x="430" y="29" text-anchor="middle" fill="#8b949e" font-size="13">root@kali: ~ — airodump-ng wlan0mon</text>
+  <text x="430" y="29" text-anchor="middle" fill="#8b949e" font-size="13">root@kali: ~ - airodump-ng wlan0mon</text>
 
   <!-- command -->
   <text x="26" y="66" font-size="14"><tspan fill="#56d364">$ </tspan><tspan fill="#c9d1d9">sudo airodump-ng wlan0mon</tspan></text>
@@ -54,6 +54,6 @@
   <g font-size="12.5" fill="#8b949e">
     <text x="34" y="394"><tspan fill="#f0f6fc">BSSID</tspan> = router's MAC    <tspan fill="#f0f6fc">PWR</tspan> = signal (closer to 0 is stronger)    <tspan fill="#f0f6fc">CH</tspan> = channel</text>
     <text x="34" y="414"><tspan fill="#f0f6fc">ENC/AUTH</tspan> = security (WPA2-PSK is crackable, WPA3-SAE resists it)</text>
-    <text x="34" y="434"><tspan fill="#f0f6fc">STATION</tspan> = a device connected to that router — your way to force a handshake</text>
+    <text x="34" y="434"><tspan fill="#f0f6fc">STATION</tspan> = a device connected to that router - your way to force a handshake</text>
   </g>
 </svg>
