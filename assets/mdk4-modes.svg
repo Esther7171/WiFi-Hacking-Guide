@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" font-family="system-ui, 'Segoe UI', sans-serif" role="img" aria-label="The main mdk4 attack modes: deauth, auth flood, beacon flood, probe, Michael TKIP, and WIDS confusion">
+  <rect x="0" y="0" width="880" height="470" rx="14" fill="#0d1117"/>
+  <rect x="0.75" y="0.75" width="878.5" height="468.5" rx="13.5" fill="none" stroke="#30363d" stroke-width="1.5"/>
+  <text x="28" y="40" fill="#f0f6fc" font-size="20" font-weight="700">mdk4: the noise and disruption kit</text>
+  <text x="28" y="62" fill="#8b949e" font-size="12.5">Every mode here is a denial-of-service. Run it only on a network you own.</text>
+
+  <!-- card helper: badge letter + name + two desc lines -->
+  <!-- Row 1 -->
+  <g>
+    <rect x="28" y="82" width="404" height="96" rx="9" fill="#11161d" stroke="#21262d"/>
+    <circle cx="68" cy="130" r="24" fill="#2d1418" stroke="#f85149" stroke-width="1.5"/>
+    <text x="68" y="138" text-anchor="middle" fill="#ff7b72" font-size="22" font-weight="700" font-family="ui-monospace,monospace">d</text>
+    <text x="106" y="116" fill="#f0f6fc" font-size="14.5" font-weight="700">Deauth</text>
+    <text x="106" y="138" fill="#c9d1d9" font-size="12.5">Knock devices off a network, one or a</text>
+    <text x="106" y="156" fill="#c9d1d9" font-size="12.5">whole list at once.</text>
+
+    <rect x="448" y="82" width="404" height="96" rx="9" fill="#11161d" stroke="#21262d"/>
+    <circle cx="488" cy="130" r="24" fill="#2d1418" stroke="#f85149" stroke-width="1.5"/>
+    <text x="488" y="138" text-anchor="middle" fill="#ff7b72" font-size="22" font-weight="700" font-family="ui-monospace,monospace">a</text>
+    <text x="526" y="116" fill="#f0f6fc" font-size="14.5" font-weight="700">Auth flood</text>
+    <text x="526" y="138" fill="#c9d1d9" font-size="12.5">Bury a router in fake connection</text>
+    <text x="526" y="156" fill="#c9d1d9" font-size="12.5">attempts until it chokes.</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g>
+    <rect x="28" y="190" width="404" height="96" rx="9" fill="#11161d" stroke="#21262d"/>
+    <circle cx="68" cy="238" r="24" fill="#2d1418" stroke="#f85149" stroke-width="1.5"/>
+    <text x="68" y="246" text-anchor="middle" fill="#ff7b72" font-size="22" font-weight="700" font-family="ui-monospace,monospace">b</text>
+    <text x="106" y="224" fill="#f0f6fc" font-size="14.5" font-weight="700">Beacon flood</text>
+    <text x="106" y="246" fill="#c9d1d9" font-size="12.5">Spam hundreds of fake network names</text>
+    <text x="106" y="264" fill="#c9d1d9" font-size="12.5">to clutter everyone's WiFi list.</text>
+
+    <rect x="448" y="190" width="404" height="96" rx="9" fill="#11161d" stroke="#21262d"/>
+    <circle cx="488" cy="238" r="24" fill="#20291b" stroke="#d29922" stroke-width="1.5"/>
+    <text x="488" y="246" text-anchor="middle" fill="#e3b341" font-size="22" font-weight="700" font-family="ui-monospace,monospace">p</text>
+    <text x="526" y="224" fill="#f0f6fc" font-size="14.5" font-weight="700">Probe / SSID</text>
+    <text x="526" y="246" fill="#c9d1d9" font-size="12.5">Find hidden network names, or guess</text>
+    <text x="526" y="264" fill="#c9d1d9" font-size="12.5">them from a list.</text>
+  </g>
+
+  <!-- Row 3 -->
+  <g>
+    <rect x="28" y="298" width="404" height="96" rx="9" fill="#11161d" stroke="#21262d"/>
+    <circle cx="68" cy="346" r="24" fill="#2d1418" stroke="#f85149" stroke-width="1.5"/>
+    <text x="68" y="354" text-anchor="middle" fill="#ff7b72" font-size="22" font-weight="700" font-family="ui-monospace,monospace">m</text>
+    <text x="106" y="332" fill="#f0f6fc" font-size="14.5" font-weight="700">Michael (TKIP)</text>
+    <text x="106" y="354" fill="#c9d1d9" font-size="12.5">Abuse old TKIP WiFi to freeze the</text>
+    <text x="106" y="372" fill="#c9d1d9" font-size="12.5">router for a minute at a time.</text>
+
+    <rect x="448" y="298" width="404" height="96" rx="9" fill="#11161d" stroke="#21262d"/>
+    <circle cx="488" cy="346" r="24" fill="#20291b" stroke="#d29922" stroke-width="1.5"/>
+    <text x="488" y="354" text-anchor="middle" fill="#e3b341" font-size="22" font-weight="700" font-family="ui-monospace,monospace">w</text>
+    <text x="526" y="332" fill="#f0f6fc" font-size="14.5" font-weight="700">WIDS confusion</text>
+    <text x="526" y="354" fill="#c9d1d9" font-size="12.5">Confuse WiFi intrusion detection with</text>
+    <text x="526" y="372" fill="#c9d1d9" font-size="12.5">fake roaming and rogue APs.</text>
+  </g>
+
+  <line x1="28" y1="416" x2="852" y2="416" stroke="#21262d"/>
+  <text x="28" y="440" font-size="12.5" fill="#8b949e">Use it like:  <tspan fill="#56d364" font-family="ui-monospace,monospace">sudo mdk4 wlan0mon &lt;letter&gt; [options]</tspan>   for example  <tspan fill="#9cd2ff" font-family="ui-monospace,monospace">sudo mdk4 wlan0mon b</tspan>  for a beacon flood.</text>
+  <text x="28" y="460" font-size="12.5" fill="#8b949e">All of these are stopped by Protected Management Frames (802.11w). See the Blue team section.</text>
+</svg>

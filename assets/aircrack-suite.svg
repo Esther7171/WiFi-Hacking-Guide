@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 548" font-family="system-ui, 'Segoe UI', sans-serif" role="img" aria-label="A map of the whole aircrack-ng suite grouped by job: set up and see, attack, crack and read, and plumbing">
+  <rect x="0" y="0" width="880" height="548" rx="14" fill="#0d1117"/>
+  <rect x="0.75" y="0.75" width="878.5" height="546.5" rx="13.5" fill="none" stroke="#30363d" stroke-width="1.5"/>
+  <text x="28" y="40" fill="#f0f6fc" font-size="20" font-weight="700">The whole aircrack-ng suite, by job</text>
+
+  <!-- group label + divider helper via explicit elements -->
+  <!-- ROW 1: SET UP & SEE -->
+  <text x="30" y="108" fill="#39c5cf" font-size="12.5" font-weight="700">SET UP</text>
+  <text x="30" y="124" fill="#39c5cf" font-size="12.5" font-weight="700">&amp; SEE</text>
+  <g>
+    <rect x="150" y="70" width="340" height="80" rx="9" fill="#11161d" stroke="#21262d"/>
+    <text x="166" y="96" fill="#56d364" font-size="15" font-weight="700" font-family="ui-monospace,monospace">airmon-ng</text>
+    <text x="166" y="122" fill="#c9d1d9" font-size="12.5">Turn monitor mode on and off, and</text>
+    <text x="166" y="140" fill="#c9d1d9" font-size="12.5">kill the apps that fight for the card.</text>
+
+    <rect x="506" y="70" width="350" height="80" rx="9" fill="#11161d" stroke="#21262d"/>
+    <text x="522" y="96" fill="#56d364" font-size="15" font-weight="700" font-family="ui-monospace,monospace">airodump-ng</text>
+    <text x="522" y="122" fill="#c9d1d9" font-size="12.5">List every WiFi nearby, then lock onto</text>
+    <text x="522" y="140" fill="#c9d1d9" font-size="12.5">one and record its handshake to a file.</text>
+  </g>
+
+  <!-- ROW 2: ATTACK -->
+  <text x="30" y="214" fill="#f85149" font-size="12.5" font-weight="700">ATTACK</text>
+  <g>
+    <rect x="150" y="178" width="226" height="86" rx="9" fill="#11161d" stroke="#21262d"/>
+    <text x="166" y="204" fill="#ff7b72" font-size="14.5" font-weight="700" font-family="ui-monospace,monospace">aireplay-ng</text>
+    <text x="166" y="228" fill="#c9d1d9" font-size="12">Kick devices off, fake</text>
+    <text x="166" y="245" fill="#c9d1d9" font-size="12">a login, test injection.</text>
+
+    <rect x="388" y="178" width="226" height="86" rx="9" fill="#11161d" stroke="#21262d"/>
+    <text x="404" y="204" fill="#ff7b72" font-size="14.5" font-weight="700" font-family="ui-monospace,monospace">airbase-ng</text>
+    <text x="404" y="228" fill="#c9d1d9" font-size="12">Run a fake access point</text>
+    <text x="404" y="245" fill="#c9d1d9" font-size="12">(the Evil Twin's base).</text>
+
+    <rect x="626" y="178" width="230" height="86" rx="9" fill="#11161d" stroke="#21262d"/>
+    <text x="642" y="204" fill="#ff7b72" font-size="14.5" font-weight="700" font-family="ui-monospace,monospace">packetforge-ng</text>
+    <text x="642" y="228" fill="#c9d1d9" font-size="12">Build custom packets</text>
+    <text x="642" y="245" fill="#c9d1d9" font-size="12">to inject into the air.</text>
+  </g>
+
+  <!-- ROW 3: CRACK & READ -->
+  <text x="30" y="322" fill="#d2a8ff" font-size="12.5" font-weight="700">CRACK</text>
+  <text x="30" y="338" fill="#d2a8ff" font-size="12.5" font-weight="700">&amp; READ</text>
+  <g>
+    <rect x="150" y="286" width="226" height="86" rx="9" fill="#11161d" stroke="#21262d"/>
+    <text x="166" y="312" fill="#d2a8ff" font-size="14.5" font-weight="700" font-family="ui-monospace,monospace">aircrack-ng</text>
+    <text x="166" y="336" fill="#c9d1d9" font-size="12">Crack the password from</text>
+    <text x="166" y="353" fill="#c9d1d9" font-size="12">the recorded handshake.</text>
+
+    <rect x="388" y="286" width="226" height="86" rx="9" fill="#11161d" stroke="#21262d"/>
+    <text x="404" y="312" fill="#d2a8ff" font-size="14.5" font-weight="700" font-family="ui-monospace,monospace">airdecap-ng</text>
+    <text x="404" y="336" fill="#c9d1d9" font-size="12">Unlock a capture once</text>
+    <text x="404" y="353" fill="#c9d1d9" font-size="12">you know the password.</text>
+
+    <rect x="626" y="286" width="230" height="86" rx="9" fill="#11161d" stroke="#21262d"/>
+    <text x="642" y="312" fill="#d2a8ff" font-size="14.5" font-weight="700" font-family="ui-monospace,monospace">airolib-ng</text>
+    <text x="642" y="336" fill="#c9d1d9" font-size="12">Pre-build tables so WPA</text>
+    <text x="642" y="353" fill="#c9d1d9" font-size="12">cracking runs faster.</text>
+  </g>
+
+  <!-- ROW 4: PLUMBING -->
+  <text x="30" y="430" fill="#8b949e" font-size="12.5" font-weight="700">PLUMBING</text>
+  <g>
+    <rect x="150" y="394" width="226" height="86" rx="9" fill="#11161d" stroke="#21262d"/>
+    <text x="166" y="420" fill="#9cd2ff" font-size="14.5" font-weight="700" font-family="ui-monospace,monospace">airtun-ng</text>
+    <text x="166" y="444" fill="#c9d1d9" font-size="12">A virtual cable to see</text>
+    <text x="166" y="461" fill="#c9d1d9" font-size="12">decrypted traffic live.</text>
+
+    <rect x="388" y="394" width="226" height="86" rx="9" fill="#11161d" stroke="#21262d"/>
+    <text x="404" y="420" fill="#9cd2ff" font-size="14.5" font-weight="700" font-family="ui-monospace,monospace">airserv-ng</text>
+    <text x="404" y="444" fill="#c9d1d9" font-size="12">Share one WiFi card</text>
+    <text x="404" y="461" fill="#c9d1d9" font-size="12">over the network.</text>
+
+    <rect x="626" y="394" width="230" height="86" rx="9" fill="#11161d" stroke="#21262d"/>
+    <text x="642" y="420" fill="#9cd2ff" font-size="14.5" font-weight="700" font-family="ui-monospace,monospace">besside-ng</text>
+    <text x="642" y="444" fill="#c9d1d9" font-size="12">Do the whole attack</text>
+    <text x="642" y="461" fill="#c9d1d9" font-size="12">on its own, start to end.</text>
+  </g>
+
+  <line x1="28" y1="502" x2="852" y2="502" stroke="#21262d"/>
+  <text x="28" y="526" font-size="12.5" fill="#8b949e">Case One used only the <tspan fill="#56d364" font-family="ui-monospace,monospace">green</tspan> and <tspan fill="#ff7b72" font-family="ui-monospace,monospace">red</tspan> tools. The rest are for going further: decrypt, fake, speed up, pipe.</text>
+</svg>
